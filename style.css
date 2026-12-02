@@ -1,0 +1,488 @@
+/* =========================================
+   1. Design Tokens & Reset
+   ========================================= */
+:root {
+  --color-primary: #543ee0;
+  --color-primary-hover: #422ec2;
+  --color-primary-tint: #ece9fc;
+  --color-cream: #fff6e5;
+  --color-white: #ffffff;
+  --color-text-dark: #111111;
+  --color-text-body: #333333;
+  --color-text-muted: #555555;
+  --color-border: #d8d8d8;
+
+  --font-main: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --container-width: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--color-text-body);
+  background-color: var(--color-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* =========================================
+   2. Reusable Utilities
+   ========================================= */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.logo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-primary);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 28px;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-lg {
+  padding: 13px 32px;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: 1px solid var(--color-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn-outline {
+  background-color: var(--color-white);
+  color: var(--color-text-dark);
+  border: 1px solid var(--color-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary-tint);
+}
+
+/* =========================================
+   3. Header & Navigation
+   ========================================= */
+.site-header {
+  background-color: var(--color-white);
+  border-bottom: 1px solid #f0f0f0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  gap: 24px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--color-primary);
+}
+
+.auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* =========================================
+   4. Hero Section
+   ========================================= */
+.hero {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.56)),
+    url("images/hero-bg.jpg") center / cover no-repeat;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  padding: 96px 0;
+  color: var(--color-white);
+}
+
+.hero-content {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  max-width: 560px;
+  margin-bottom: 32px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* =========================================
+   5. About Section
+   ========================================= */
+.about-section {
+  padding: 88px 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.about-text h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  margin-bottom: 24px;
+}
+
+.about-text p {
+  font-size: 1rem;
+  color: var(--color-text-body);
+  line-height: 1.75;
+}
+
+.about-media img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+/* =========================================
+   6. Why Join Section
+   ========================================= */
+.why-section {
+  padding: 40px 0 96px;
+}
+
+.why-header {
+  max-width: 920px;
+  margin: 0 auto 48px;
+}
+
+.why-header h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.why-header p {
+  font-size: 1rem;
+  color: var(--color-text-body);
+  line-height: 1.7;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 28px 24px 36px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(17, 17, 17, 0.06);
+}
+
+.icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--color-primary-tint);
+  color: var(--color-text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* =========================================
+   7. Testimonial Section
+   ========================================= */
+.testimonial-section {
+  background-color: var(--color-cream);
+  padding: 80px 0;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.testimonial-avatar img {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-content blockquote {
+  font-size: 1.05rem;
+  color: var(--color-text-body);
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.testimonial-author {
+  font-size: 1rem;
+  color: var(--color-text-dark);
+  margin-bottom: 24px;
+}
+
+.testimonial-author strong {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* =========================================
+   8. Community CTA Section
+   ========================================= */
+.cta-section {
+  padding: 96px 0;
+}
+
+.cta-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.avatar-cluster {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  margin: 0 auto;
+}
+
+.cluster-img {
+  position: absolute;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.img-top-left {
+  top: 0;
+  left: 0;
+}
+
+.img-mid-right {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.img-bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.cta-content h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  color: var(--color-text-dark);
+  line-height: 1.28;
+  margin-bottom: 20px;
+  max-width: 560px;
+}
+
+.cta-content p {
+  font-size: 1rem;
+  color: var(--color-text-body);
+  margin-bottom: 28px;
+  max-width: 540px;
+}
+
+/* =========================================
+   9. Footer
+   ========================================= */
+.site-footer {
+  background-color: var(--color-cream);
+  padding: 72px 0 80px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-column h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  margin-bottom: 20px;
+}
+
+.footer-column ul {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-column a {
+  font-size: 0.95rem;
+  color: var(--color-text-body);
+  transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+  color: var(--color-primary);
+}
+
+/* =========================================
+   10. Responsive Breakpoints
+   ========================================= */
+@media (max-width: 992px) {
+  .about-grid,
+  .testimonial-grid,
+  .cta-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .testimonial-avatar img {
+    margin: 0 auto;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 16px 0;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .hero {
+    min-height: 440px;
+    padding: 72px 0;
+  }
+
+  .features-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .avatar-cluster {
+    width: 260px;
+    height: 260px;
+  }
+
+  .cluster-img {
+    width: 112px;
+    height: 112px;
+  }
+}
